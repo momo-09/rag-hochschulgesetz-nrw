@@ -7,7 +7,7 @@ with open("data/chunks.json", encoding="utf-8") as f:
 vektoren = np.load("data/vektoren.npy")
 
 def kosinus(a, b):
-    return (np.dot(a,b))/(np.linalg.norm(a)*np.linalg.norm(b))          # deine Funktion von vorhin
+    return (np.dot(a,b))/(np.linalg.norm(a)*np.linalg.norm(b))          
 
 frage = "Wie oft darf ich eine Prüfung wiederholen?"
 frage_vektor = np.array(ollama.embed(model="bge-m3", input=frage)["embeddings"][0])

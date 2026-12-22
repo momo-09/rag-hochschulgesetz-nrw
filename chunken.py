@@ -9,10 +9,9 @@ chunks = []
 
 for block in paragraphen:
     zeilen = block.split("\n")
-    nummer = zeilen[0].strip()           # z. B. "§ 64"
-    titel = zeilen[1].strip()            # z. B. "Prüfungsordnungen"
-    rumpf = "\n".join(zeilen[2:])        # alles ab Zeile 2
-
+    nummer = zeilen[0].strip()           
+    titel = zeilen[1].strip()            
+    rumpf = "\n".join(zeilen[2:])        
     absaetze = re.split(r"\n(?=\(\d+[a-z]?\) )", "\n" + rumpf)
 
     for absatz in absaetze:

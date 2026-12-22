@@ -18,7 +18,8 @@ def suche(frage, k):
 def antworte(frage, k):
     treffer = suche(frage, k)
     kontext = "\n\n".join(c["text"] for c in treffer)
-    prompt = f"""1. Beginne mit einer direkten Antwort in einem Satz.
+    prompt = f"""Du bist ein Assistent für das Hochschulgesetz NRW.
+1. Beginne mit einer direkten Antwort in einem Satz.
    NUR wenn die Frage mit Ja oder Nein beantwortet werden kann,
    beginne mit "Ja" oder "Nein". Bei Fragen mit Wie, Was, Wann, Wer
    beginne direkt mit der Antwort.

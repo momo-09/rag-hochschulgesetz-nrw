@@ -12,7 +12,7 @@ vektoren = np.array(antwort["embeddings"])
 print("Form:", vektoren.shape)
 
 def kosinus(a, b):
-    return (np.dot(a,b))/(np.linalg.norm(a)*np.linalg.norm(b))   # deine Formel mit np.dot und np.linalg.norm
+    return (np.dot(a,b))/(np.linalg.norm(a)*np.linalg.norm(b))   
 
 print("Frage vs. Gesetz:", kosinus(vektoren[0], vektoren[1]))
 print("Frage vs. Mensa: ", kosinus(vektoren[0], vektoren[2]))

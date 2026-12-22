@@ -5,7 +5,7 @@ import ollama
 with open("data/chunks.json", encoding="utf-8") as f:
     chunks = json.load(f)
 
-texte = [c["text"] for c in chunks]     # welches Feld wollen wir einbetten?
+texte = [c["text"] for c in chunks]    
 
 alle_vektoren = []
 for start in range(0, len(texte), 32):
