@@ -1,3 +1,5 @@
 numpy==2.5.5
 ollama==0.6.5
 pypdf==7.4.2
+fastapi==0.168.4
+uvicorn==0.58.0

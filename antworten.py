@@ -14,12 +14,11 @@ def suche(frage, k):
     beste = np.argsort(aehnlichkeiten)[::-1][:k]
     return [chunks[i] for i in beste]
 
-frage = input("Deine Frage zum Hochschulgesetz NRW: ")
-treffer = suche(frage, k=3)            
+def antworte(frage):
+    treffer = suche(frage, k=3)
+    kontext = "\n\n".join(c["text"] for c in treffer)
 
-kontext = "\n\n".join(c["text"] for c in treffer)
-
-prompt = f"""Du bist ein Assistent für das Hochschulgesetz NRW.
+    prompt = f"""Du bist ein Assistent für das Hochschulgesetz NRW.
 1. Beginne mit einer direkten Antwort in einem Satz.
    NUR wenn die Frage mit Ja oder Nein beantwortet werden kann,
    beginne mit "Ja" oder "Nein". Bei Fragen mit Wie, Was, Wann, Wer
@@ -36,9 +35,14 @@ FRAGE: {frage}
 
 ANTWORT:"""
 
-antwort = ollama.chat(
-    model="qwen2.5:7b",
-    messages=[{"role": "user", "content": prompt}],
-    options={"temperature": 0},
-)
-print(antwort["message"]["content"])
+    antwort = ollama.chat(
+        model="qwen2.5:7b",
+        messages=[{"role": "user", "content": prompt}],
+        options={"temperature": 0},
+    )
+    return antwort["message"]["content"]
+
+
+if __name__ == "__main__":
+    frage = input("Deine Frage zum Hochschulgesetz NRW: ")
+    print(antworte(frage))

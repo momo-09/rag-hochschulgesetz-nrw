@@ -81,6 +81,27 @@ pip install -r requirements.txt
 python antworten.py
 ```
 
+### Als API
+
+```bash
+python -m uvicorn api:app --reload
+```
+
+Dann `http://127.0.0.1:8000/docs` öffnen und bei `POST /frage` eine Frage stellen. Beispielantwort:
+
+```json
+{"frage": "Wie lange darf ein Bachelorstudium laut Regelstudienzeit höchstens dauern?", "antwort": "Die generelle Regelstudienzeit für Bachelorstudien beträgt höchstens acht Semester. § 61 Abs. 2"}
+```
+
+### Mit Docker
+
+Der Container enthält nur die App (Code, Chunks, Vektoren). Ollama mit den Modellen läuft weiter auf dem Rechner selbst, so bleibt das Image klein. Über `host.docker.internal` erreicht der Container das Ollama des Hosts.
+
+```bash
+docker build -t rag-hg .
+docker run -p 8000:8000 -e OLLAMA_HOST=http://host.docker.internal:11434 rag-hg
+```
+
 Die Chunks und Vektoren liegen fertig in `data/`. Um sie neu zu erzeugen: `bereinigen.py` → `chunken.py` → `embedding.py`.
 
 ## Projektstruktur
@@ -100,6 +121,8 @@ embedding_test.py      Experiment: Kosinus-Ähnlichkeit an drei Sätzen
 embedding.py           alle Chunks einbetten
 suchen.py              semantische Suche
 antworten.py           Frage beantworten (RAG)
+api.py                 FastAPI: GET /health, POST /frage
+Dockerfile             Container für die API
 evaluieren_suche.py    Hit Rate @ k
 evaluieren_antworten.py  Antworten für alle Testfragen erzeugen
 auswerten.py           Bewertungen zählen
