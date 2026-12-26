@@ -64,6 +64,7 @@ Alles läuft **lokal** mit [Ollama](https://ollama.com), ohne API-Kosten und ohn
 - Bei einer Frage (Neueinschreibung nach endgültigem Nichtbestehen) antwortet auch das beste System falsch mit „Ja“.
 - § 111 geht bei der Bereinigung verloren, weil er keinen nummerierten Absatz hat.
 - Von v1 und v2 sind nur die Bewertungen erhalten, nicht die Modellantworten.
+- Der Chatbot-Modus wurde nicht mit dem Testset evaluiert, sondern nur von Hand ausprobiert. Mit Gesprächsverlauf lässt das Modell die Quellenangabe manchmal weg.
 - Auf einem Intel-Mac ohne GPU braucht qwen2.5:7b etwa 30 bis 40 Sekunden pro Antwort.
 
 ## Ausprobieren
@@ -81,6 +82,16 @@ pip install -r requirements.txt
 python antworten.py
 ```
 
+### Als Chatbot im Browser
+
+```bash
+python app.py
+```
+
+Dann `http://127.0.0.1:7860` öffnen. Der Chatbot versteht Rückfragen wie „Und wie oft?“: Vor der Suche formuliert das Sprachmodell die Rückfrage mithilfe des Gesprächsverlaufs zu einer vollständigen Frage um (**Query Rewriting**). Ohne diesen Schritt findet die Suche bei „Und wie oft?“ § 21 („Der Hochschulrat ist mindestens viermal im Jahr …“), mit ihm die richtigen Stellen in § 64. Der Preis ist ein zusätzlicher LLM-Aufruf pro Rückfrage, also mehr Wartezeit.
+
+Den Gesetzesauszug bekommt das Modell nur für die aktuelle Frage. Im Verlauf stehen nur die bisherigen Fragen und Antworten, damit der Kontext nicht mit jeder Frage um drei Paragraphen wächst.
+
 ### Als API
 
 ```bash
@@ -90,7 +101,7 @@ python -m uvicorn api:app --reload
 Dann `http://127.0.0.1:8000/docs` öffnen und bei `POST /frage` eine Frage stellen. Beispielantwort:
 
 ```json
-{"frage": "Wie lange darf ein Bachelorstudium laut Regelstudienzeit höchstens dauern?", "antwort": "Die generelle Regelstudienzeit für Bachelorstudien beträgt höchstens acht Semester. § 61 Abs. 2"}
+{"frage": "Wer wählt die Rektorin oder den Rektor?", "antwort": "..."}
 ```
 
 ### Mit Docker
@@ -122,6 +133,8 @@ embedding.py           alle Chunks einbetten
 suchen.py              semantische Suche
 antworten.py           Frage beantworten (RAG)
 api.py                 FastAPI: GET /health, POST /frage
+chatbot.py             Chat mit Verlauf und Query Rewriting (Terminal)
+app.py                 Chat-Oberfläche im Browser (Gradio)
 Dockerfile             Container für die API
 evaluieren_suche.py    Hit Rate @ k
 evaluieren_antworten.py  Antworten für alle Testfragen erzeugen
